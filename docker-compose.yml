@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./static:/app/static
+      - ./sql_app.db:/app/sql_app.db
+    environment:
+      - DATABASE_URL=sqlite+aiosqlite:///./sql_app.db
+    restart: always
