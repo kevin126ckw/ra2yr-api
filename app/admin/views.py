@@ -7,6 +7,7 @@ from app.models.updater import UpdaterServer, UpdaterInfo
 from app.models.system import SystemConfig
 from app.models.anno import Announcement
 from app.models.thanks import Thanks
+from app.models.system_ext import BanList, OnlineUser
 
 class UserAdmin(ModelView, model=User):
     column_list = [User.id, User.username, User.email, User.role, User.side]
@@ -63,3 +64,17 @@ class ThanksAdmin(ModelView, model=Thanks):
     name = "致谢"
     name_plural = "致谢管理"
     icon = "fa-solid fa-heart"
+
+class BanListAdmin(ModelView, model=BanList):
+    column_list = [BanList.mac, BanList.reason, BanList.expire_time]
+    name = "封禁"
+    name_plural = "封禁名单"
+    icon = "fa-solid fa-ban"
+
+class OnlineUserAdmin(ModelView, model=OnlineUser):
+    column_list = [OnlineUser.username, OnlineUser.mac, OnlineUser.login_time]
+    name = "在线"
+    name_plural = "在线玩家"
+    icon = "fa-solid fa-users-viewfinder"
+    can_create = False
+    can_edit = False

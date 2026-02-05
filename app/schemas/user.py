@@ -20,6 +20,10 @@ class UserUpdate(UserBase):
     id: str
     password: Optional[str] = None
 
+class OnlineUserCreate(BaseModel):
+    username: str
+    mac: str
+
 class UserResponse(UserBase):
     id: str
 

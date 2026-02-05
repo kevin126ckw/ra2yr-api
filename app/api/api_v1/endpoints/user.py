@@ -1,4 +1,4 @@
-from typing import Any
+from typing import Any, Optional
 from fastapi import APIRouter, Depends, HTTPException, Body
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
@@ -7,12 +7,61 @@ from app.core import deps, security
 from app.core.deps import get_current_user
 from app.models.user import User, Badge
 from app.schemas.common import ResResult
+from app.models.system_ext import BanList, OnlineUser
 from app.schemas.user import (
     LoginDto, TokenVo, UserResponse, UserCreate, ChangePwdDto, 
-    BadgeDto, BadgeVo, Badge as BadgeSchema
+    BadgeDto, BadgeVo, Badge as BadgeSchema, OnlineUserCreate
 )
 
 router = APIRouter()
+
+@router.get("/checkBanUserByMac", response_model=ResResult[Optional[str]])
+async def check_ban_user(mac: str, db: AsyncSession = Depends(deps.get_db)) -> Any:
+    stmt = select(BanList).where(BanList.mac == mac)
+    result = await db.execute(stmt)
+    ban_record = result.scalars().first()
+    
+    if ban_record:
+        # Check expire time if needed, assuming simple check for now or expire_time > now
+        # If expire_time is None, it means permanent ban
+        if ban_record.expire_time:
+             # Simple string comparison or datetime parsing. 
+             # Assuming ISO format, string compare works for standard ISO.
+             from datetime import datetime
+             try:
+                 expire = datetime.fromisoformat(ban_record.expire_time)
+                 if datetime.now() > expire:
+                     return ResResult(data=None) # Expired
+             except ValueError:
+                 pass # Invalid format, assume valid ban
+        
+        return ResResult(data=f"Banned: {ban_record.reason}. Expires: {ban_record.expire_time or 'Never'}")
+        
+    return ResResult(data=None)
+
+@router.post("/addOnlineUser", response_model=ResResult[bool])
+async def add_online_user(user_in: OnlineUserCreate, db: AsyncSession = Depends(deps.get_db)) -> Any:
+    # Check if user already online, update if so, else insert
+    stmt = select(OnlineUser).where(OnlineUser.mac == user_in.mac)
+    result = await db.execute(stmt)
+    online_user = result.scalars().first()
+    
+    from datetime import datetime
+    now_str = datetime.now().isoformat()
+    
+    if online_user:
+        online_user.username = user_in.username
+        online_user.login_time = now_str
+    else:
+        online_user = OnlineUser(
+            username=user_in.username,
+            mac=user_in.mac,
+            login_time=now_str
+        )
+        db.add(online_user)
+        
+    await db.commit()
+    return ResResult(data=True)
 
 @router.post("/login", response_model=ResResult[TokenVo])
 async def login(login_dto: LoginDto, db: AsyncSession = Depends(deps.get_db)) -> Any:
