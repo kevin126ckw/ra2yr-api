@@ -19,8 +19,8 @@ class UpdaterInfo(Base):
     __tablename__ = "updater_info"
 
     id: Mapped[str] = mapped_column(String, primary_key=True, default=generate_uuid)
-    version: Mapped[str] = mapped_column(String, unique=True)
-    file: Mapped[str] = mapped_column(String)
+    version: Mapped[str] = mapped_column(String) # Removed unique=True to allow same version in different channels
+    file: Mapped[Optional[str]] = mapped_column(String, nullable=True) # Changed to Optional
     hash: Mapped[Optional[str]] = mapped_column(String, nullable=True)
     size: Mapped[Optional[str]] = mapped_column(String, nullable=True)
     log: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
