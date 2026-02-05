@@ -1,4 +1,5 @@
 from sqladmin import ModelView
+from wtforms import SelectField
 from app.models.user import User, Badge
 from app.models.component import Component
 from app.models.question import QuestionBank
@@ -35,6 +36,8 @@ class UpdaterInfoAdmin(ModelView, model=UpdaterInfo):
     name = "版本信息"
     name_plural = "版本发布"
     icon = "fa-solid fa-code-branch"
+    form_overrides = dict(channel=SelectField)
+    form_args = dict(channel=dict(choices=[("stable", "Stable"), ("insiders", "Insiders")]))
 
 class SystemConfigAdmin(ModelView, model=SystemConfig):
     column_list = [SystemConfig.section, SystemConfig.key, SystemConfig.value]
