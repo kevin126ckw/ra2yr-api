@@ -6,6 +6,7 @@ from app.models.question import QuestionBank
 from app.models.updater import UpdaterServer, UpdaterInfo
 from app.models.system import SystemConfig
 from app.models.anno import Announcement
+from app.models.thanks import Thanks
 
 class UserAdmin(ModelView, model=User):
     column_list = [User.id, User.username, User.email, User.role, User.side]
@@ -56,3 +57,9 @@ class AnnouncementAdmin(ModelView, model=Announcement):
     name = "公告"
     name_plural = "公告管理"
     icon = "fa-solid fa-bullhorn"
+
+class ThanksAdmin(ModelView, model=Thanks):
+    column_list = [Thanks.content, Thanks.author, Thanks.priority]
+    name = "致谢"
+    name_plural = "致谢管理"
+    icon = "fa-solid fa-heart"

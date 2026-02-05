@@ -5,3 +5,4 @@ from app.models.question import QuestionBank
 from app.models.updater import UpdaterServer, UpdaterInfo
 from app.models.system import SystemConfig
 from app.models.anno import Announcement
+from app.models.thanks import Thanks

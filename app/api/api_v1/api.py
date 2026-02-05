@@ -1,6 +1,6 @@
 from fastapi import APIRouter
 
-from app.api.api_v1.endpoints import user, component, question, updater, system, anno
+from app.api.api_v1.endpoints import user, component, question, updater, system, anno, thanks
 
 api_router = APIRouter()
 api_router.include_router(user.router, prefix="/user", tags=["User"])
@@ -9,3 +9,4 @@ api_router.include_router(question.router, prefix="/questionBank", tags=["Questi
 api_router.include_router(updater.router, tags=["Updater"]) # Paths start with /updaterServer and /updater
 api_router.include_router(system.router, tags=["System"]) # Paths start with /dict and /flags
 api_router.include_router(anno.router, prefix="/anno", tags=["Announcement"])
+api_router.include_router(thanks.router, prefix="/thanks", tags=["Thanks"])
