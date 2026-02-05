@@ -17,7 +17,7 @@ class UpdaterServerResponse(UpdaterServerBase):
 class UpdaterInfoResponse(BaseModel):
     id: str
     version: str
-    file: str
+    file: Optional[str] = None
     hash: Optional[str] = None
     size: Optional[str] = None
     log: Optional[str] = None
