@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
+from uvicorn.middleware.proxy_headers import ProxyHeadersMiddleware
 from sqladmin import Admin
 from sqladmin.authentication import AuthenticationBackend
 from starlette.requests import Request
@@ -29,6 +30,9 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# Proxy Headers (For HTTPS behind proxy)
+app.add_middleware(ProxyHeadersMiddleware, trusted_hosts=["*"])
 
 # Static Files
 app.mount("/static", StaticFiles(directory="static"), name="static")
