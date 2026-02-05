@@ -1,48 +1,11 @@
-from sqladmin import ModelView
-from app.models.user import User, Badge
-from app.models.component import Component
-from app.models.question import QuestionBank
-from app.models.updater import UpdaterServer, UpdaterInfo
-from app.models.system import SystemConfig
-
-class UserAdmin(ModelView, model=User):
-    column_list = [User.id, User.username, User.email, User.role, User.side]
-    name = "用户"
-    name_plural = "用户管理"
-    icon = "fa-solid fa-user"
-
-class ComponentAdmin(ModelView, model=Component):
-    column_list = [Component.id, Component.name, Component.type, Component.uploadUser]
-    name = "组件"
-    name_plural = "组件管理"
-    icon = "fa-solid fa-cube"
-
-class QuestionBankAdmin(ModelView, model=QuestionBank):
-    column_list = [QuestionBank.id, QuestionBank.problem, QuestionBank.type]
-    name = "题库"
-    name_plural = "题库管理"
-    icon = "fa-solid fa-question"
-
-class UpdaterServerAdmin(ModelView, model=UpdaterServer):
-    column_list = [UpdaterServer.name, UpdaterServer.url, UpdaterServer.priority]
-    name = "更新服务器"
-    name_plural = "更新节点"
-    icon = "fa-solid fa-server"
-
-class UpdaterInfoAdmin(ModelView, model=UpdaterInfo):
-    column_list = [UpdaterInfo.version, UpdaterInfo.channel, UpdaterInfo.updateTime]
-    name = "版本信息"
-    name_plural = "版本发布"
-    icon = "fa-solid fa-code-branch"
-
-class SystemConfigAdmin(ModelView, model=SystemConfig):
-    column_list = [SystemConfig.section, SystemConfig.key, SystemConfig.value]
-    name = "系统配置"
-    name_plural = "配置字典"
-    icon = "fa-solid fa-gear"
-
 class BadgeAdmin(ModelView, model=Badge):
     column_list = [Badge.name]
     name = "勋章"
     name_plural = "勋章管理"
     icon = "fa-solid fa-certificate"
+
+class AnnouncementAdmin(ModelView, model=Announcement):
+    column_list = [Announcement.type, Announcement.updateTime]
+    name = "公告"
+    name_plural = "公告管理"
+    icon = "fa-solid fa-bullhorn"
