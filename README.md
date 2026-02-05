@@ -29,9 +29,9 @@ uv run python init_db.py
 
 ### 3. Run Server
 ```bash
-uv run uvicorn app.main:app --reload
+uv run uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 ```
-Server will be available at `http://localhost:8000`.
+Server will be available at `http://localhost:8000` (or your IP).
 
 ### 4. Admin Panel
 Access `http://localhost:8000/admin`.
