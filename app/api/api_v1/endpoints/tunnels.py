@@ -42,6 +42,7 @@ def official():
             official_server = s
             break
     tunnel_list = TunnelServerList()
+    """
     tunnel_list.add_server({
         'address': '120.211.70.69:50000',
         'country': 'China',
@@ -56,4 +57,6 @@ def official():
         'version': official_server['version'],
         'distance': 0
     })
+    """
+    tunnel_list.add_server(official_server)
     return tunnel_list.to_string()
