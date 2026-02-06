@@ -33,4 +33,27 @@ def zh():
 
 @router.get("/official", response_class=PlainTextResponse)
 def official():
-    return "address;country;countrycode;name;password;clients;maxclients;official;latitude;longitude;version;distance 120.211.70.69:50000;China;CN;[CN][官方]Dreamcloud Private Server;0;0;200;2;0;0;2;0"
+    raw_list = TunnelServerList()
+    data = requests.get("https://cncnet.org/master-list").text
+    raw_list.parse(data)
+    official_server = None
+    for s in raw_list.servers:
+        if "120.211.70.69" in s['address']:
+            official_server = s
+            break
+    tunnel_list = TunnelServerList()
+    tunnel_list.add_server({
+        'address': '120.211.70.69:50000',
+        'country': 'China',
+        'countrycode': 'CN',
+        'name': '[CN][官方]Dreamcloud Private Server',
+        'password': '0',
+        'clients': official_server['clients'],
+        'maxclients': official_server['maxclients'],
+        'official': 2,
+        'latitude': 0,
+        'longitude': 0,
+        'version': official_server['version'],
+        'distance': 0
+    })
+    return tunnel_list.to_string()
