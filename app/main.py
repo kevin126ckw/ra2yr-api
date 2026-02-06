@@ -13,7 +13,7 @@ from app.core.db import engine
 from app.admin.views import (
     UserAdmin, ComponentAdmin, QuestionBankAdmin, 
     UpdaterServerAdmin, UpdaterInfoAdmin, SystemConfigAdmin, BadgeAdmin,
-    AnnouncementAdmin, ThanksAdmin, BanListAdmin, OnlineUserAdmin
+    AnnouncementAdmin, ThanksAdmin, BanListAdmin, OnlineUserAdmin, CustomMapAdmin
 )
 
 app = FastAPI(
@@ -76,6 +76,7 @@ admin.add_view(AnnouncementAdmin)
 admin.add_view(ThanksAdmin)
 admin.add_view(BanListAdmin)
 admin.add_view(OnlineUserAdmin)
+admin.add_view(CustomMapAdmin)
 
 @app.get("/")
 async def root():

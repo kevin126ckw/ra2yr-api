@@ -8,6 +8,8 @@ from app.models.system import SystemConfig
 from app.models.anno import Announcement
 from app.models.thanks import Thanks
 from app.models.system_ext import BanList, OnlineUser
+from app.models.custom_map import CustomMap
+import os
 
 class UserAdmin(ModelView, model=User):
     column_list = [User.id, User.username, User.email, User.role, User.side]
@@ -78,3 +80,19 @@ class OnlineUserAdmin(ModelView, model=OnlineUser):
     icon = "fa-solid fa-users-viewfinder"
     can_create = False
     can_edit = False
+
+class CustomMapAdmin(ModelView, model=CustomMap):
+    column_list = [CustomMap.sha1, CustomMap.file_name, CustomMap.game_id, CustomMap.file_size, CustomMap.upload_time]
+    name = "地图"
+    name_plural = "地图管理"
+    icon = "fa-solid fa-map"
+    column_searchable_list = [CustomMap.sha1, CustomMap.file_name, CustomMap.game_id]
+    column_sortable_list = [CustomMap.upload_time, CustomMap.file_size]
+
+    async def on_model_delete(self, model: CustomMap):
+        if model.file_path and os.path.exists(model.file_path):
+            try:
+                os.remove(model.file_path)
+            except Exception as e:
+                # Log error or pass
+                pass

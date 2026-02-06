@@ -7,3 +7,4 @@ from app.models.system import SystemConfig
 from app.models.anno import Announcement
 from app.models.thanks import Thanks
 from app.models.system_ext import BanList, OnlineUser
+from app.models.custom_map import CustomMap
