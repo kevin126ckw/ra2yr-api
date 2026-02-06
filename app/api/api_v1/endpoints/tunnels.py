@@ -58,6 +58,7 @@ def official():
         'distance': 0
     })
     """
-    tunnel_list.add_server(official_server)
-    tunnel_list.add_server(official_server)
+    tunnel_list.add_server(raw_list.servers[0])
+    # tunnel_list.add_server(official_server)
+    # tunnel_list.add_server(official_server)
     return tunnel_list.to_string()
