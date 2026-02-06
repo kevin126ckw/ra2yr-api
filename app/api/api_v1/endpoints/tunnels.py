@@ -38,11 +38,10 @@ def official():
     raw_list.parse(data)
     official_server = None
     for s in raw_list.servers:
-        if "120.211.70.69" in s['address']:
+        if "120.211.70.69:50000" in s['address']:
             official_server = s
             break
     tunnel_list = TunnelServerList()
-    """
     tunnel_list.add_server({
         'address': '120.211.70.69:50000',
         'country': 'China',
@@ -57,9 +56,6 @@ def official():
         'version': official_server['version'],
         'distance': 0
     })
-    """
-    tunnel_list.add_server(raw_list.servers[0])
-    tunnel_list.add_server(raw_list.servers[1])
     # tunnel_list.add_server(official_server)
     # tunnel_list.add_server(official_server)
     return tunnel_list.to_string()
