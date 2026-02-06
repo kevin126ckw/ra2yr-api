@@ -8,6 +8,7 @@ from starlette.requests import Request
 from starlette.responses import RedirectResponse
 
 from app.api.api_v1.api import api_router
+from app.api.client import router as client_router
 from app.core.config import settings
 from app.core.db import engine
 from app.admin.views import (
@@ -39,6 +40,7 @@ app.mount("/static", StaticFiles(directory="static"), name="static")
 
 # Router
 app.include_router(api_router, prefix=settings.API_V1_STR)
+app.include_router(client_router, prefix="/Client", tags=["Client"])
 
 # Admin Auth
 class AdminAuth(AuthenticationBackend):
