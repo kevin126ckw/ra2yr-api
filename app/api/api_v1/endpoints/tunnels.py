@@ -28,3 +28,8 @@ def zh():
     tunnel_list.servers = tunnel_list.filter_by_country_list(
         ['China', 'Hong Kong', 'Macao', 'Macau'])
     return tunnel_list.to_string()
+
+
+@router.get("/official")
+def official():
+    return "address;country;countrycode;name;password;clients;maxclients;official;latitude;longitude;version;distance 120.211.70.69:50000;China;CN;[CN][官方]Dreamcloud Private Server;0;0;200;2;0;0;2;0"
