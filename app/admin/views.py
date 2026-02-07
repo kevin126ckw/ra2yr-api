@@ -89,7 +89,7 @@ class CustomMapAdmin(ModelView, model=CustomMap):
     column_searchable_list = [CustomMap.sha1, CustomMap.file_name, CustomMap.game_id]
     column_sortable_list = [CustomMap.upload_time, CustomMap.file_size]
 
-    async def on_model_delete(self, model: CustomMap):
+    async def on_model_delete(self, model: CustomMap, request) -> None:
         if model.file_path and os.path.exists(model.file_path):
             try:
                 os.remove(model.file_path)

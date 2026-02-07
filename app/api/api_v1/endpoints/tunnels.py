@@ -38,9 +38,24 @@ def official():
     raw_list.parse(data)
     official_server = None
     for s in raw_list.servers:
-        if "120.211.70.69:50000" in s['address']:
+        if "Dreamcloud" in s['address']:
             official_server = s
             break
+    if not official_server:
+        official_server = {
+            'address': '120.211.70.69:50000',
+            'country': 'China',
+            'countrycode': 'CN',
+            'name': '[CN][官方]Dreamcloud Private Server',
+            'password': '0',
+            'clients': 0,
+            'maxclients': 200,
+            'official': 2,
+            'latitude': 0,
+            'longitude': 0,
+            'version': 2,
+            'distance': 0
+        }
     tunnel_list = TunnelServerList()
     tunnel_list.add_server({
         'address': '120.211.70.69:50000',
