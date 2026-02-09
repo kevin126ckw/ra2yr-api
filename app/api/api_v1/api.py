@@ -1,6 +1,6 @@
 from fastapi import APIRouter
 
-from app.api.api_v1.endpoints import user, component, question, updater, system, anno, thanks, custom_map, tunnels
+from app.api.api_v1.endpoints import user, component, question, updater, system, anno, thanks, custom_map, tunnels, version
 
 api_router = APIRouter()
 api_router.include_router(user.router, prefix="/user", tags=["User"])
@@ -12,3 +12,4 @@ api_router.include_router(system.router, tags=["System"]) # Paths start with /di
 api_router.include_router(anno.router, prefix="/anno", tags=["Announcement"])
 api_router.include_router(thanks.router, prefix="/thanks", tags=["Thanks"])
 api_router.include_router(tunnels.router, prefix="/tunnels", tags=['Tunnels'])
+api_router.include_router(version.router, prefix="/version", tags=["Version"])
