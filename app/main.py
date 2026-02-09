@@ -1,7 +1,8 @@
+import requests
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import PlainTextResponse, HTMLResponse
+from fastapi.responses import FileResponse, StreamingResponse
 from uvicorn.middleware.proxy_headers import ProxyHeadersMiddleware
 from sqladmin import Admin
 from sqladmin.authentication import AuthenticationBackend
@@ -85,15 +86,29 @@ admin.add_view(BanListAdmin)
 admin.add_view(OnlineUserAdmin)
 admin.add_view(CustomMapAdmin)
 
-
-@app.get("/", response_class=HTMLResponse)
-async def root():
-    # return {"message": "Welcome to RF-Client API Server"}
-    html = """
-    """
-    return html
-
-
 @app.get("/health")
 async def health_check():
     return {"status": "ok"}
+
+@app.get("/", response_class=StreamingResponse)
+async def root():
+    # return {"message": "Welcome to RF-Client API Server"}
+    return requests.get("https://www.yra2.com").content
+
+@app.get("/{path:path}", response_class=FileResponse)
+async def reverse_proxy(path: str,request: Request):
+    """透传 API"""
+    host = 'https://www.yra2.com'
+    url = '{}/{}'.format(host, path)
+    body = bytes(await request.body()) or None
+    response = requests.request(
+        request.method, url,
+        headers={
+            'Cookie': request.headers.get('cookie') or '',
+            'Content-Type': request.headers.get('Content-Type')},
+        params=request.query_params, data=body, stream=True,
+        allow_redirects=False)
+
+    headers = dict(response.headers)
+    headers.pop('Content-Length', None)
+    return StreamingResponse(response.raw, headers=headers, status_code=response.status_code)
